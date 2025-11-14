@@ -1,0 +1,19 @@
+# Python files
+*.py
+*.pyc
+__pycache__/
+*.egg-info/
+
+# JSON data files
+*.json
+
+# PDF files
+*.pdf
+
+# Temporary files
+*.tmp
+*.log
+
+# Virtual environment
+venv/
+env/

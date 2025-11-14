@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APPETITE DELI - Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fafafa;
+            color: #2c2c2c;
+            font-optical-sizing: auto;
+        }
+
+        /* Book Container */
+        .book-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Two-Page Spread Layout */
+        .page-spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 800px;
+            position: relative;
+        }
+
+        .page {
+            padding: 40px;
+            position: relative;
+            min-height: 800px;
+        }
+
+        .page-left {
+            border-right: 2px solid #ddd;
+        }
+
+        .page-right {
+            border-left: 2px solid #ddd;
+        }
+
+        /* Center Binding Effect */
+        .page-spread::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(to right,
+                rgba(0,0,0,0.1) 0%,
+                rgba(0,0,0,0.05) 50%,
+                rgba(0,0,0,0.1) 100%);
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        /* Cover Page Styles */
+        .cover-page {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 800px;
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 50%, #388E3C 100%);
+            position: relative;
+            padding: 60px 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            max-width: 280px;
+            height: auto;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+        }
+
+        .restaurant-tagline {
+            font-family: 'Raleway', sans-serif;
+            font-size: 22px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline-separator {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 12px;
+            vertical-align: middle;
+        }
+
+        .restaurant-info {
+            font-family: 'Raleway', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        .restaurant-info p {
+            margin: 8px 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            margin-right: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .divider-line {
+            width: 150px;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+            margin: 30px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 600px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.85);
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            margin-top: 25px;
+        }
+
+        /* Category Styles */
+        .category {
+            margin-bottom: 35px;
+        }
+
+        .category-title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: #2E7D32;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, rgba(46, 125, 50, 0.06) 0%, transparent 100%);
+            border-left: 5px solid #2E7D32;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-optical-sizing: auto;
+        }
+
+        /* Menu Item Styles */
+        .menu-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #ddd;
+            align-items: start;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .item-image:hover {
+            transform: scale(1.05);
+        }
+
+        .item-image-placeholder {
+            width: 100px;
+            height: 100px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-family: 'Raleway', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            font-optical-sizing: auto;
+        }
+
+        .item-description {
+            font-family: 'Raleway', sans-serif;
+            font-size: 13px;
+            color: #5a5a5a;
+            line-height: 1.6;
+            margin-top: 5px;
+            font-weight: 400;
+            font-optical-sizing: auto;
+        }
+
+        .item-price {
+            font-family: 'Raleway', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #2E7D32;
+            white-space: nowrap;
+            padding-left: 15px;
+            font-optical-sizing: auto;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+            }
+
+            .book-container {
+                max-width: 100%;
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+            }
+
+            .page-spread {
+                page-break-after: always;
+                break-after: page;
+                width: 100%;
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .page {
+                width: 100%;
+                height: 100%;
+            }
+
+            .page-spread::after {
+                display: none;
+            }
+
+            @page {
+                size: 11in 8.5in landscape;
+                margin: 0.25in;
+            }
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 1200px) {
+            .page-spread {
+                grid-template-columns: 1fr;
+            }
+
+            .page-left {
+                border-right: none;
+                border-bottom: 2px solid #ddd;
+            }
+
+            .page-right {
+                border-left: none;
+            }
+
+            .page-spread::after {
+                display: none;
+            }
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .page-number-left {
+            left: 20px;
+        }
+
+        .page-number-right {
+            right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+
+        <!-- Page 1 & 2: Cover on Left, Menu Start on Right -->
+        <div class="page-spread">
+            <!-- Left Page (Page 1) - Cover -->
+            <div class="page page-left">
+                <div class="cover-page" style="grid-column: unset;">
+                    <div class="logo-container">
+                        <img src="Untitleddesign7_5768038185322401821 - Editado - Editado.png"
+                             alt="Appetite Deli Logo"
+                             class="logo"
+                             onerror="this.style.display='none'">
+                    </div>
+
+                    <p class="restaurant-tagline">
+                        Simple <span class="tagline-separator"></span> Tasty <span class="tagline-separator"></span> Food
+                    </p>
+
+                    <div class="divider-line"></div>
+
+                    <div class="restaurant-info">
+                        <p><span class="info-label">Location</span>401 W A ST, SAN DIEGO CA</p>
+                        <p><span class="info-label">Contact</span>(619) 236-8800</p>
+                        <p><span class="info-label">Hours</span>Open 7:00 AM - 3:00 PM PST</p>
+                    </div>
+
+                    <div class="divider-line"></div>
+
+                    <div class="welcome-text">
+                        <p>Welcome to Appetite Deli. We take pride in serving fresh, delicious food crafted with quality ingredients.
+                        From hearty breakfasts to satisfying lunches, every dish is prepared with care and attention to detail.
+                        Thank you for choosing us.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Page (Page 2) - Menu Starts -->
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Daily Specials</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/2KJ2F469X6B00_120x120.jpeg" alt="Meatball sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Meatball sandwich</div>
+
+                        </div>
+                        <div class="item-price">$12.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/NAX62FQP4WYRE_120x120.jpeg" alt="Lasagna With a Side Greek Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Lasagna With a Side Greek Salad</div>
+
+                            <div class="item-description">House Made Beef Lasagna With a Side Of Our Delicious Greek Salad Plus a Warm Toasty Garlic Bread. -$12.99</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Breakfast Burritos (7:00 - 11:30AM)</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/37E4EKT4QJAEM_120x120.jpeg" alt="Breakfast Burrito ( What Meat Would You Like ?)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Breakfast Burrito ( What Meat Would You Like ?)</div>
+
+                            <div class="item-description">Eggs, Shredded Jack/Cheddar Cheese, Home Potatoes, Your Choice Of Meat : Applewood Smoked Bacon, Breakfast Sausage, Black Forest Ham, Beef Chorizo and Carne Asada.</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/724STZXJTD8V2_120x120.jpeg" alt="Meat lover Burrito" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Meat lover Burrito</div>
+
+                            <div class="item-description">EGGS, JACK /CHEDDAR SHREDDED CHEESE, HOMEMADE POTATOES, CHOICE OF ONE MEAT: APPLEWOOD SMOKED BACON, BLACK FOREST HAM, SAUSAGE, CHORIZO.</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/V51QWPG0DPTHJ_120x120.jpeg" alt="Veggie Burrito" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Veggie Burrito</div>
+
+                            <div class="item-description">Eggs, Baby Bell Peppers, House Made Potatoes, Jack/Cheddar Shredded Cheese</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Omelets</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/C0BMRRCWM9X1W_120x120.jpeg" alt="California Omelet" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">California Omelet</div>
+
+                            <div class="item-description">Spinach, Tomato, Applewood Smoked Bacon, Jack/Cheddar Shredded Cheese, Avocado, House Made Potatoes, Side Of Toast.</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">2</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Omelets</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/ZECCRD43AF5PE_120x120.jpeg" alt="Egg White Omelet" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Egg White Omelet</div>
+
+                            <div class="item-description">spinach, mushrooms, tomato and feta. House made potatoes, side of toast.</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/AW85PM1ZRFVS2_120x120.jpeg" alt="Garden Veggie Omelet" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Garden Veggie Omelet</div>
+
+                            <div class="item-description">Mushrooms, spinach, tomato and jack/cheddar shredded cheese. House made potatoes, side of toast.</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/GP0PV4CWF3Q42_120x120.jpeg" alt="Hammie Omelette" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Hammie Omelette</div>
+
+                            <div class="item-description">Black forest ham, jack/cheddar shredded cheese with avocado. Side of house made potatoes, Toasted bread.</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/84BN128PKMZZR_120x120.jpeg" alt="Make your own Omelette" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Make your own Omelette</div>
+
+                        </div>
+                        <div class="item-price">$12.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Breakfast Sandwich (7:00 - 11:30AM)</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/THC9PGXA6K9P4_120x120.jpeg" alt="Cardiff Croissant (scrambled)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cardiff Croissant (scrambled)</div>
+
+                            <div class="item-description">Scrambled Eggs, Applewood Smoked Bacon, Havarti Cheese, Chipotle Aioli on a warm croissant.</div>
+
+                        </div>
+                        <div class="item-price">$10.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/68CRF585C053M_120x120.jpeg" alt="Solana Beach Bagel (bagel)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Solana Beach Bagel (bagel)</div>
+
+                            <div class="item-description">Scrambled eggs, Provolone cheese, Applewood smoked bacon, Pesto aioli On a warm fresh bagel of your choice.</div>
+
+                        </div>
+                        <div class="item-price">$10.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">3</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Breakfast Sandwich (7:00 - 11:30AM)</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/VQT4P7MN893JA_120x120.jpeg" alt="Eye Opener Sandwich (over Easy)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Eye Opener Sandwich (over Easy)</div>
+
+                            <div class="item-description">2 Eggs Over Easy, Tomato, Feta Cheese, House Chipotle Aioli On a Toast</div>
+
+                        </div>
+                        <div class="item-price">$10.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JBEZRVPWJ8ZJT_120x120.jpeg" alt="Veggie Bagel" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Veggie Bagel</div>
+
+                            <div class="item-description">CREAM CHEESE, CUCUMBER, TOMATO, SWEET PEPPERS ON A BAGEL OF YOUR CHOICE. (Picture Shows an Everything Bagel)</div>
+
+                        </div>
+                        <div class="item-price">$10.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/X92WXNH9VNCQ8_120x120.jpeg" alt="Bagel" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Bagel</div>
+
+                        </div>
+                        <div class="item-price">$3.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JR3KPVJY5JRMA_120x120.jpeg" alt="Toast" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Toast</div>
+
+                        </div>
+                        <div class="item-price">$2.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/ZXS0YRTQF81Q4_120x120.jpeg" alt="Del Mar De-lite (Scrambled)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Del Mar De-lite (Scrambled)</div>
+
+                            <div class="item-description">Egg Whites, Cheddar Cheese, Mushrooms, Cream Cheese, On an English Muffin.</div>
+
+                        </div>
+                        <div class="item-price">$10.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/WR1SM5M716BYE_120x120.jpeg" alt="Nutella Croissant" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Nutella Croissant</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">4</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Breakfast Sandwich (7:00 - 11:30AM)</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/RAQK20RY440W8_120x120.jpeg" alt="FRESH BAGELS" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">FRESH BAGELS</div>
+
+                        </div>
+                        <div class="item-price">$59.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Breakfast Plates (7:00 - 11:30AM)</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/Z77PAFAG96N24_120x120.jpeg" alt="Skillet Benedict (over Easy)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Skillet Benedict (over Easy)</div>
+
+                            <div class="item-description">2 Eggs Over Easy, Eggs Topped With Hollandaise Sauce Applewood Smoked Bacon, 2 Sausage, Skillet Potatoes. Bed Of Spinach and a Fresh Sliced Tomato.</div>
+
+                        </div>
+                        <div class="item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/MHMBV0PM6G180_120x120.jpeg" alt="Appetite Big Breakfast" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Appetite Big Breakfast</div>
+
+                            <div class="item-description">3 eggs, 2 applewood smoked bacon &amp; 2 sausages, skillet potatoes.</div>
+
+                        </div>
+                        <div class="item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/FHAW5MWW91MK4_120x120.jpeg" alt="O'brien Skillet Side" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">O'brien Skillet Side</div>
+
+                            <div class="item-description">HERBED POTATOES, ROASTED PEPPERS, JACK &amp; CHEDDAR SHREDDED CHEESE, CILANTRO.</div>
+
+                        </div>
+                        <div class="item-price">$7.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/FZ06DD0YHT6GJ_120x120.jpeg" alt="O'BRIEN SKILLET POTATOES" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">O'BRIEN SKILLET POTATOES</div>
+
+                        </div>
+                        <div class="item-price">$75.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/R2ENW24B3JY6T_120x120.jpeg" alt="APPETITE BIG BREAKFAST" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">APPETITE BIG BREAKFAST</div>
+
+                            <div class="item-description">Farm Fresh Scrambled Eggs, Applewood Smoked Bacon &amp; Breakfast Sausage With Skillet Potatoes ( Substitude O'brien $1.00 EXTRA) serves 10 people.</div>
+
+                        </div>
+                        <div class="item-price">$169.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">5</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Breakfast Sides (7:00 - 11:30AM)</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/ANZKXDASJJ5KP_120x120.jpeg" alt="Side bacon" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Side bacon</div>
+
+                            <div class="item-description">Avocado, Spring Mix, Egg, Feta Cheese, Pea Vines, Spinach, Cherry Tomato, Balsamic Vinaigrette</div>
+
+                        </div>
+                        <div class="item-price">$4.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Acai Bowls</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/S3BXGA2FHSVCC_120x120.jpeg" alt="Acai bowl" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Acai bowl</div>
+
+                            <div class="item-description">Pure Acai, Topped With Granola, Banana and Strawberries.</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Hot Oatmeal</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/FFA9TTR95AZV0_120x120.jpeg" alt="Oatmeal Old Fashioned" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Oatmeal Old Fashioned</div>
+
+                            <div class="item-description">Walnuts, raisins, &amp; brown sugar mix ( Served On The Side)</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/WMSXTFBAEG7ER_120x120.jpeg" alt="Philly Cheese Steak" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Philly Cheese Steak</div>
+
+                            <div class="item-description">Mushrooms, Onions, Bell Pepper, Mayonnaise &amp; Provolone Cheese</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/RXP5XQ9W4R80C_120x120.jpeg" alt="Artichoke Garden Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Artichoke Garden Sandwich</div>
+
+                            <div class="item-description">Artichokes Hearts, Kalamata Olives, Sunflower Seeds, Spinach, Melted Gouda &amp; Pesto Aioli.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/XCX7NNYYC94KE_120x120.jpeg" alt="Black &amp; Blue Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Black &amp; Blue Sandwich</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">6</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JKQTR4V1N4NB8_120x120.jpeg" alt="Chicken Mediterranean Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chicken Mediterranean Sandwich</div>
+
+                            <div class="item-description">Greens, Tomato, pesto Aioli, Aged Provolone.</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/QMYKRJE38HWD8_120x120.jpeg" alt="Chipotle Chicken Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chipotle Chicken Sandwich</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/XYM6B9Y4AC5S4_120x120.jpeg" alt="Cuban Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cuban Sandwich</div>
+
+                            <div class="item-description">Ham, Bacon, Provolone Cheese, House Aioli, Mustard, Sliced Pickle Chips,</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/6GHC2CDV61VFA_120x120.jpeg" alt="French Dip" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">French Dip</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/XEPMAWD2MQCVT_120x120.jpeg" alt="Harvest Chicken Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Harvest Chicken Sandwich</div>
+
+                            <div class="item-description">Chicken Salad, Green Lettuce, Tomato, House Aioli, Mustard.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JRVQM5TX6EGSW_120x120.jpeg" alt="Health Nut Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Health Nut Sandwich</div>
+
+                            <div class="item-description">Harvest Chicken Salad, Havarti cheese, Lettuce, Tomato, House Aioli.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">7</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JNZSN9CKXB2KW_120x120.jpeg" alt="House Roasted Turkey" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">House Roasted Turkey</div>
+
+                            <div class="item-description">House Roasted Turkey, Lettuce, Tomato, House Aioli, Mustard.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/P1TRNWR0K9MB0_120x120.jpeg" alt="Jalapeño Tuna Melt" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Jalapeño Tuna Melt</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/B0ZEHG5358GNP_120x120.jpeg" alt="Market Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Market Sandwich</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/NX6TD04CADJF2_120x120.jpeg" alt="Pacifica" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Pacifica</div>
+
+                            <div class="item-description">turkey, Avocado, Provolone Cheese, Feta Cheese Vinaigrette, Lettuce, tomato,</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/18M4RR8M2WXE8_120x120.jpeg" alt="Steak Melt" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Steak Melt</div>
+
+                            <div class="item-description">Flat Iron Steak, Melted Aged Sharp Cheddar Cheese, Pepperoncini, Baby Peppers, Greens, Tomato, House Aioli With A Pickle Side.</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/QGHHRQ7HJSANT_120x120.jpeg" alt="Turkado" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Turkado</div>
+
+                            <div class="item-description">Houses Roasted Turkey, Havarti Cheese, Avocado, Tomato,Lettuce, Chipotle Aoili. Don't Forget To Choose The Type Of Bread Or Wrap You Will Like.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">8</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/8SHKNXGQ163TM_120x120.jpeg" alt="Turkey Pepper Melt" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Turkey Pepper Melt</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/AXPMMT5YQ0JY0_120x120.jpeg" alt="Vegetarian" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Vegetarian</div>
+
+                            <div class="item-description">Avocado, Cucumber, Spinach, Pea Vines, Tomato With a Nice Spread Of Cream Cheese or Hummus.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/VH6Q63FBJEA0A_120x120.jpeg" alt="1/2 Classic Deli Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">1/2 Classic Deli Sandwich</div>
+
+                        </div>
+                        <div class="item-price">$9.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/S7E7HZ3KVS11J_120x120.jpeg" alt="Ham Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Ham Sandwich</div>
+
+                            <div class="item-description">Black Forest Ham, Lettuce, Tomato, House Aioli, Mustard</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/A367VC6JMG61E_120x120.jpeg" alt="Cobb Sandwich" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cobb Sandwich</div>
+
+                            <div class="item-description">House Roasted Turkey, Applewood Smoked Bacon, Blue Cheese, Avocado, House Aioli. On Your Choice Of Bread.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/MHCTP2MGH3T5M_120x120.jpeg" alt="BLT" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">BLT</div>
+
+                            <div class="item-description">Applewood Smoked Bacon, Lettuce, Tomato, House Aioli. Don't Forget To Choose The Type Of Bread Or Wrap You Want.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">9</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/43F9SSMFWR5KE_120x120.jpeg" alt="Avocado Club" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Avocado Club</div>
+
+                            <div class="item-description">House Roasted Turkey, Avocado, Applewood Smoked Bacon, Lettuce, Tomato, House Aioli. Don't Forget To Choose The Type Of Bread Or Wrap You Want.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/800KBNFSBCRN6_120x120.jpeg" alt="Cranberry Gobbler" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cranberry Gobbler</div>
+
+                            <div class="item-description">House Roasted Turkey, Provolone Cheese, Cranberry Sauce, Pesto Aioli, Lettuce, Tomato. Don't Forget To Choose The Type Of Bread Or Wrap You Want.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/FTY46Y4XP065A_120x120.jpeg" alt="Albacore Tuna Sandwich Classic" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Albacore Tuna Sandwich Classic</div>
+
+                            <div class="item-description">Tuna Salad, Lettuce, Tomato, House Aioli &amp; Mustard.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/862KSMSHQ1HVW_120x120.jpeg" alt="Spicy Chipotle Chicken Flat Bread" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Spicy Chipotle Chicken Flat Bread</div>
+
+                            <div class="item-description">Creamy Chipotle, Chicken Breast, Baby Bell Peppers, Tomatoes, Cilantro, Jack/Cheddar Shredded Cheese.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/RNVGH0G0PN906_120x120.jpeg" alt="Seared ahi Tuna Entree (choose 2 sides)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Seared ahi Tuna Entree (choose 2 sides)</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/Q5TW1TGZJ6D8G_120x120.jpeg" alt="Albacore Tuna Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Albacore Tuna Salad</div>
+
+                            <div class="item-description">Greens, Pea Vines, Baby Tomatoes, Sweet Peppers, Scoop Of Tuna Salad, Comes with a Side of Feta Vinaigrette Dressing.</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">10</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/T98GA4FA77NQW_120x120.jpeg" alt="Black &amp; Blue Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Black &amp; Blue Salad</div>
+
+                            <div class="item-description">Flat Iron Steak, Greens, Romaine Hearts, Aged Bleu Cheese Crumbles, Red Onion, Baby Tomato, Cucumber, House Croutons, Comes With a Side Of Blue Cheese Dressing .</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/XXEGDCACETCF2_120x120.jpeg" alt="Cobb Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cobb Salad</div>
+
+                            <div class="item-description">Greens, Avocado, Blue Cheese, Egg, Cucumber, Applewood Smoked Bacon, Baby Tomato, Chicken Breast Comes With a Side Of Blue Cheese Dressing.</div>
+
+                        </div>
+                        <div class="item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JFEKNFKZ17YF8_120x120.jpeg" alt="Harvest Chicken Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Harvest Chicken Salad</div>
+
+                            <div class="item-description">Apples, Pea Vines, Greens, Baby Tomatoes, Sweet Peppers, Scoop Of Harvest Chicken Salad (contains: walnuts &amp; grapes) Comes With a Side Of Tangy Citrus Vinaigrette Dressing.</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/77RV0XDENQNGG_120x120.jpeg" alt="Albacore Tuna Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Albacore Tuna Grab &amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/SJC0VFX7QBQAJ_120x120.jpeg" alt="Cobb Salad Grab&amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cobb Salad Grab&amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$17.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/XVZ92HFRBZJ4J_120x120.jpeg" alt="Cobb Sandwich Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cobb Sandwich Grab &amp; Go</div>
+
+                            <div class="item-description">House Roasted Turkey, Applewood Smoked Bacon, Blue Cheese, Avocado, House Aioli. On Your Choice Of Bread.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">11</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Sandwiches</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/8S96HXSPHRYER_120x120.jpeg" alt="BLT Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">BLT Grab &amp; Go</div>
+
+                            <div class="item-description">Applewood Smoked Bacon, Lettuce, Tomato, House Aioli. Don't Forget To Choose The Type Of Bread Or Wrap You Want.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/REG005X6BQ45G_120x120.jpeg" alt="Avocado Club Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Avocado Club Grab &amp; Go</div>
+
+                            <div class="item-description">House Roasted Turkey, Avocado, Applewood Smoked Bacon, Lettuce, Tomato, House Aioli. Don't Forget To Choose The Type Of Bread Or Wrap You Want.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/22V6BZX5K3KAT_120x120.jpeg" alt="Albacore Tuna Sandwich Classic Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Albacore Tuna Sandwich Classic Grab &amp; Go</div>
+
+                            <div class="item-description">Tuna Salad, Lettuce, Tomato, House Aioli &amp; Mustard.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/8W9JP7HBA2B30_120x120.jpeg" alt="1/2 Sandwich &amp; House Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">1/2 Sandwich &amp; House Salad</div>
+
+                        </div>
+                        <div class="item-price">$16.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/GNARG8PX7VQJ4_120x120.jpeg" alt="1/2 Sandwich &amp; Soup" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">1/2 Sandwich &amp; Soup</div>
+
+                            <div class="item-description">half sandwich, with a cup of soup. dont forget to choose what kind of bread you would like? you can always upgrade from a cup to a pint.</div>
+
+                        </div>
+                        <div class="item-price">$16.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Flat Breads</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/WDQDFRC6HS7TA_120x120.jpeg" alt="Blackened Steak Flat Bread" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Blackened Steak Flat Bread</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">12</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Flat Breads</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/4WA4S5DJC0CRM_120x120.jpeg" alt="Artichoke &amp; Feta Flat Bread" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Artichoke &amp; Feta Flat Bread</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/VBJK18B9946BJ_120x120.jpeg" alt="Pesto Chicken Flat Bread" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Pesto Chicken Flat Bread</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Burgers</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/K8WY4XE07KG3T_120x120.jpeg" alt="Appetite Burger &amp; Fries" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Appetite Burger &amp; Fries</div>
+
+                            <div class="item-description">All Natural Angus Beef, Havarti and Cheddar Cheese, Dill Pickles, Lettuce, Tomato, Mustard, House Aioli. With a Side of Season Fries.</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/Y20NVY4YKPAKW_120x120.jpeg" alt="Blue Cheese Burger &amp; Fries" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Blue Cheese Burger &amp; Fries</div>
+
+                            <div class="item-description">All Natural Angus Beef, Blue Cheese Crumble, Red Onion, Lettuce, Tomato, Mustard, House Aioli With a Side of Our Crispy Season Oven Baked Fries.</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/D7K92H45VDNK6_120x120.jpeg" alt="Chipotle Burger &amp; Fries" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chipotle Burger &amp; Fries</div>
+
+                            <div class="item-description">All Natural Angus Beef, Havarti Cheese, Avocado Slices, Cilantro, Lettuce, Pickles, Red Onion &amp; Chipotle Aioli. Comes With a Side of Crispy Season Fries.</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/72GT3687DMFT2_120x120.jpeg" alt="Jalapeño Cheese Burger &amp; Fries" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Jalapeño Cheese Burger &amp; Fries</div>
+
+                            <div class="item-description">All Natural Angus Beef, Jalapenos Slices, Cheddar Cheese, Lettuce, Tomato &amp; House Aioli. Comes a Side of Crispy Oven Baked Season Fries.</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">13</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Bistro Combo</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/CHZWYMC08M6BR_120x120.jpeg" alt="Flat Iron Steak Entree (choose 2 sides)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Flat Iron Steak Entree (choose 2 sides)</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/HM9KJT1VXM5XE_120x120.jpeg" alt="Pesto Chicken Breast Entree (choose 2 sides)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Pesto Chicken Breast Entree (choose 2 sides)</div>
+
+                        </div>
+                        <div class="item-price">$18.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/FX832MTHY1T50_120x120.jpeg" alt="Vegan Lentils &amp; Rice (choose 1 side)" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Vegan Lentils &amp; Rice (choose 1 side)</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Salads</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/84XQ8XAVC2JXM_120x120.jpeg" alt="Beet Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Beet Salad</div>
+
+                            <div class="item-description">House Made Candied Walnuts, Oranges, Feta Cheese, Pea Vines, Corn, Pickle Onions, Greens Comes With a Side Of Herb Balsamic Vinaigrette.</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/8G4F9NCXC0KB2_120x120.jpeg" alt="Caesar Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Caesar Salad</div>
+
+                            <div class="item-description">Romaine Hearts, Parmesan Cheese, House Croutons, With a Side Of Creamy Caesar Dressing. Comes With a Toasted side Of Crostini</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/E2N8G6QPCQKSY_120x120.jpeg" alt="Chef Selection Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chef Selection Salad</div>
+
+                            <div class="item-description">House Roasted Turkey, Jack/Cheddar Cheese, Egg, Avocado, Cucumber, Baby Tomatoes, Greens Comes With a Side Of Ranch Dressing.</div>
+
+                        </div>
+                        <div class="item-price">$17.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">14</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Salads</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/RWNKYDG0JHDTM_120x120.jpeg" alt="Greek Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Greek Salad</div>
+
+                            <div class="item-description">Romaine Hearts, Kalamata Olives, Baby Tomato, Baby Peppers, Cucumber, Ren Onion, Feta Cheese, pepperoncini With a Side Of Feta Vinaigrette.</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/2QVHCP64FBFKG_120x120.jpeg" alt="Thai Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Thai Salad</div>
+
+                            <div class="item-description">Romaine Hearts, Napa &amp; Red Cabbage, Roasted Peanuts, Oranges, Oranges, Scallions, Cilantro With a Side Of Asian Dressing. ( PICTURE COMES WITH A PORTION OF CHICKEN)</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/VJEGDCY0K67Q4_120x120.jpeg" alt="Quinoa Fritter Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Quinoa Fritter Salad</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/TY073XZ2NS16W_120x120.jpeg" alt="Mini House Salad" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Mini House Salad</div>
+
+                            <div class="item-description">Tomatoes, Cucumbers, Croutons, Jack Shredded Cheese, Ranch Dressing,</div>
+
+                        </div>
+                        <div class="item-price">$9.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/85580BKVWJF30_120x120.jpeg" alt="Greek Salad Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Greek Salad Grab &amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/SQED4934CDHD0_120x120.jpeg" alt="Chef Salad Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chef Salad Grab &amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$17.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">15</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Salads</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/X0V8P52ZFATRC_120x120.jpeg" alt="Caesar Salad Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Caesar Salad Grab &amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/310FSVVBYBX70_120x120.jpeg" alt="1/2 Salad &amp; Soup" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">1/2 Salad &amp; Soup</div>
+
+                            <div class="item-description">1/2 House Salad with a cup of soup.</div>
+
+                        </div>
+                        <div class="item-price">$16.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/842SQRQRSPX64_120x120.jpeg" alt="Fresh Fruit Salad Bowl" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Fresh Fruit Salad Bowl</div>
+
+                            <div class="item-description">Fresh Seasonal Fruit Salad.&lt;br /&gt;Any Questions Or Changes Please call at 619.236.800&lt;br /&gt;or E-Mail: order@appetitego.com</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/WB01PNQ0YEMBW_120x120.jpeg" alt="HAND TOSSED GOURMET SIDE SALAD" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">HAND TOSSED GOURMET SIDE SALAD</div>
+
+                            <div class="item-description">GREEK QUINOA FRITTER ROASTED BEET STRAWBERRY SALAD BLACK AND BLUE</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/DPRBD68WJWZRR_120x120.jpeg" alt="HAND TOSSED GOURMET SIDE SALADS CEASAR" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">HAND TOSSED GOURMET SIDE SALADS CEASAR</div>
+
+                            <div class="item-description">Romaine Hearts, Croutons, Shaved Parmesan Cheese, Tossed With a Creamy Caesar Dressing.</div>
+
+                        </div>
+                        <div class="item-price">$95.00</div>
+                    </div>
+
+                </div>
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/79CATFZCS7TE8_120x120.jpeg" alt="Strawberry Fields" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Strawberry Fields</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">16</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/998QBCCXTBGTE_120x120.jpeg" alt="Thai Grab &amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Thai Grab &amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$14.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/3Q9ZDX5ZDHRDY_120x120.jpeg" alt="Strawberry Fields Grab&amp; Go" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Strawberry Fields Grab&amp; Go</div>
+
+                        </div>
+                        <div class="item-price">$15.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/71S2A78SXCNSM_120x120.jpeg" alt="Fruit Cup" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Fruit Cup</div>
+
+                            <div class="item-description">Fresh Cut Fruit.&lt;br /&gt;Watermelon, Cantaloupe, Honeydew, Melon, Topped Grapes and Strawberries.</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/GHVQZK1JEKMG8_120x120.jpeg" alt="Egg Baskets" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Egg Baskets</div>
+
+                            <div class="item-description">2 Hard Boiled Eggs, Saltine Crackers and Cheddar Cheese.&lt;br /&gt;Perfect For a Rush Day.</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/4MCYSY57JAMXW_120x120.jpeg" alt="Veggie Cup" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Veggie Cup</div>
+
+                            <div class="item-description">Healthy Snack Celery / Carrots With a Side of Ranch</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/R455FZFJTS1ZA_120x120.jpeg" alt="Hummus Box" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Hummus Box</div>
+
+                            <div class="item-description">Hummus With Side of Fresh Cut Cucumber, Grapes, Carrots And a Side Of Pita Bread.</div>
+
+                        </div>
+                        <div class="item-price">$7.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">17</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/TAF3Y1DN9VE30_120x120.jpeg" alt=" Parfait" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name"> Parfait</div>
+
+                            <div class="item-description">Creamy Low-Fat Vanilla Yogurt Layered With Crunchy House Made Granola, Combined With Fresh Strawberries and Banana.</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/6XRNA559DFWBC_120x120.jpeg" alt="Shrimp- Crab Ceviche" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Shrimp- Crab Ceviche</div>
+
+                            <div class="item-description">Comes with a Side of Tostada and Tapatio.</div>
+
+                        </div>
+                        <div class="item-price">$13.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/E9RZJ5MTV5A8R_120x120.jpeg" alt="Pasta" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Pasta</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/YYPFVEMTSJBDR_120x120.jpeg" alt="Ginger Shots" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Ginger Shots</div>
+
+                        </div>
+                        <div class="item-price">$4.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/KD80JYZ759RDA_120x120.jpeg" alt="Energy Drink" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Energy Drink</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/5AJBCR0PP2BVY_120x120.jpeg" alt="Juice/Tea" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Juice/Tea</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">18</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/TXNX8H8Q44XFY_120x120.jpeg" alt="Milk" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Milk</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/H857ZYFM3535M_120x120.jpeg" alt="Kombucha" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Kombucha</div>
+
+                        </div>
+                        <div class="item-price">$4.80</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/56YNHEZCMBD8G_120x120.jpeg" alt="Vitamin Water" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Vitamin Water</div>
+
+                        </div>
+                        <div class="item-price">$2.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/B2G9S4WJEWR3R_120x120.jpeg" alt="Acai Smoothie" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Acai Smoothie</div>
+
+                            <div class="item-description">Acai With Banana And Apple Juice.</div>
+
+                        </div>
+                        <div class="item-price">$8.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/E15T8Z93CABPR_120x120.jpeg" alt="Blueberry, Strawberry &amp; Banana Smoothie" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Blueberry, Strawberry &amp; Banana Smoothie</div>
+
+                            <div class="item-description">Strawberry- Banana- Blueberry- Blend With Apple Juice</div>
+
+                        </div>
+                        <div class="item-price">$8.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/8V4TDD48Z0W2J_120x120.jpeg" alt="Green Smoothie" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Green Smoothie</div>
+
+                            <div class="item-description">Banana- Fresh Spinach- Lime Juice- Blend With Apple Juice</div>
+
+                        </div>
+                        <div class="item-price">$8.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">19</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/KYXZPTADXD4GT_120x120.jpeg" alt="Pineapple, Mango, Banana Smoothie" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Pineapple, Mango, Banana Smoothie</div>
+
+                            <div class="item-description">Mango- Pineapple- Banana- Blended With Apple Juice</div>
+
+                        </div>
+                        <div class="item-price">$8.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/VHAZ9KHNW8C9W_120x120.jpeg" alt="Raspberry-Mango-Banana" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Raspberry-Mango-Banana</div>
+
+                            <div class="item-description">Strawberry- Mango- Raspberry- blend With Apple Juice</div>
+
+                        </div>
+                        <div class="item-price">$8.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/EE5ANTFTDD70P_120x120.jpeg" alt="Caffe Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Caffe Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/A41XGQWDK6WHT_120x120.jpeg" alt="Chai Tea Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chai Tea Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/Y7NDQY1K0JW6W_120x120.jpeg" alt="Iced Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Iced Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/0GP5M7CYG7EJM_120x120.jpeg" alt="London Fog Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">London Fog Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">20</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/PYYHZNE2K0F6A_120x120.jpeg" alt="Royall English Breakfast Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Royall English Breakfast Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/81BQR81508W28_120x120.jpeg" alt="Espresso" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Espresso</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/Z54SC939AVM96_120x120.jpeg" alt="Coffee Frappuccino" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Coffee Frappuccino</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/44PKF1866FYPT_120x120.jpeg" alt="10 People PETITE FINGER ROLLS" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">10 People PETITE FINGER ROLLS</div>
+
+                            <div class="item-description">A Delicious Variety of Our Legendary Wraps, All Sized Up For Snacking. The Perfect Appetizer, Filling Yet Light.</div>
+
+                        </div>
+                        <div class="item-price">$110.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/CGNDGZ3DD6JZ6_120x120.jpeg" alt="DELUXE ASSORTED LUNCH 8 to 10 people" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">DELUXE ASSORTED LUNCH 8 to 10 people</div>
+
+                        </div>
+                        <div class="item-price">$185.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/F62XG2YMM2NYJ_120x120.jpeg" alt="GOURMET ASSORTED LUNCH 10 ppl" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">GOURMET ASSORTED LUNCH 10 ppl</div>
+
+                            <div class="item-description">****MOST POPULAR*** Includes ---- Pacifica, Cobb, Turkado, Cranberry Gobbler &amp; Avocado Club. All Cut in 1/2 And Ready To Serve. ($10.95 Per Person)</div>
+
+                        </div>
+                        <div class="item-price">$165.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">21</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/E9B9E38N4PNN6_120x120.jpeg" alt="FRESH BAKERY ASSORTMENT" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">FRESH BAKERY ASSORTMENT</div>
+
+                        </div>
+                        <div class="item-price">$59.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/9YK6E2DTVB4VG_120x120.jpeg" alt="COOKIE PLATTER" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">COOKIE PLATTER</div>
+
+                            <div class="item-description">20 of Our Assortment Homestyle Served On a Platter.</div>
+
+                        </div>
+                        <div class="item-price">$55.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/7Y45XG2XY0AFC_120x120.jpeg" alt="HUMMUS AND PITA" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">HUMMUS AND PITA</div>
+
+                            <div class="item-description">A Delicious House Made Garbanzo Bean Dip.&lt;br /&gt;Served With Fresh Pita Bread Wedge.</div>
+
+                        </div>
+                        <div class="item-price">$39.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/JX0V18F7WP1F8_120x120.jpeg" alt="COFFEE BY THE POT" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">COFFEE BY THE POT</div>
+
+                            <div class="item-description">Serve With Sugar, Creamer, Etc. …</div>
+
+                        </div>
+                        <div class="item-price">$35.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/B8EZ9FH3C5PH6_120x120.jpeg" alt="Juice By The Pitcher" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Juice By The Pitcher</div>
+
+                        </div>
+                        <div class="item-price">$23.95</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/D966MTM89DH2M_120x120.jpeg" alt="APPETITE BENEDICT" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">APPETITE BENEDICT</div>
+
+                            <div class="item-description">Applewood Bacon, Fresh Spinach, Tomato Slices, Over Skillet House Potatoes Topped With Hollandaise Sauce.&lt;br /&gt;Any Questions Or Changes Please call at 619.236.800&lt;br /&gt;or E-Mail: order@appetitego.com</div>
+
+                        </div>
+                        <div class="item-price">$99.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">22</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/FC3QZANBR7ZTE_120x120.jpeg" alt="Cheese And Crackers" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Cheese And Crackers</div>
+
+                            <div class="item-description">A Beautiful Arrangement Of Our Chef's Choice Cheese Served With Assorted Gourmet Crackers &amp; Garnished With Fruit.</div>
+
+                        </div>
+                        <div class="item-price">$89.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/PNABQ7ASFZ72A_120x120.jpeg" alt="CHOCOLATE CHIP CRUMB COFFEE CAKE" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">CHOCOLATE CHIP CRUMB COFFEE CAKE</div>
+
+                            <div class="item-description">Old Fashion Buttery chocolate swirl cake With Chocolate Chip Crumb Topping.</div>
+
+                        </div>
+                        <div class="item-price">$55.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/VR2M5X549DVGE_120x120.jpeg" alt="White Hot Chocolate" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">White Hot Chocolate</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/KW8TKQXHSVVF8_120x120.jpeg" alt="Hot Chocolate" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Hot Chocolate</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/03AET11K3GWFT_120x120.jpeg" alt="Chocolate Chip Cookie" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Chocolate Chip Cookie</div>
+
+                        </div>
+                        <div class="item-price">$3.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/J361XCM8F9XER_120x120.jpeg" alt="Pastries" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Pastries</div>
+
+                        </div>
+                        <div class="item-price">$4.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">23</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/Q5KYRPHKSQC4T_120x120.jpeg" alt="Brownie" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Brownie</div>
+
+                        </div>
+                        <div class="item-price">$4.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/KVMEN44XDZ2KT_120x120.jpeg" alt="Protein Bars" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Protein Bars</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/W33WDZWZ41CVJ_120x120.jpeg" alt="Hot Tea" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Hot Tea</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/B0Y710Y6HM3BW_120x120.jpeg" alt="Small Candy" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Small Candy</div>
+
+                        </div>
+                        <div class="item-price">$2.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/QVZ1JZY911BQR_120x120.jpeg" alt="Emergen-C" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Emergen-C</div>
+
+                        </div>
+                        <div class="item-price">$2.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/H5SXHMM52M8NW_120x120.jpeg" alt="Tum" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Tum</div>
+
+                        </div>
+                        <div class="item-price">$2.99</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">24</div>
+            </div>
+        </div>
+
+        <!-- Page Spread -->
+        <div class="page-spread">
+
+            <div class="page page-left">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/HY077W4DA1294_120x120.jpeg" alt="Gum" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Gum</div>
+
+                        </div>
+                        <div class="item-price">$3.70</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/DK270G41VG2A4_120x120.jpeg" alt="Tall" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Tall</div>
+
+                        </div>
+                        <div class="item-price">$2.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/0218X6M0VS6VG_120x120.jpeg" alt="Grande" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Grande</div>
+
+                        </div>
+                        <div class="item-price">$3.50</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/J7B1YKQ9JB54E_120x120.jpeg" alt="Venti" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Venti</div>
+
+                        </div>
+                        <div class="item-price">$3.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/A4MNPKKSY3GCP_120x120.jpeg" alt="Soups" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Soups</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/78NE1CNFDJ590_120x120.jpeg" alt="Iced Royal English Breakfast Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Iced Royal English Breakfast Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-left">25</div>
+            </div>
+
+            <div class="page page-right">
+
+                <div class="category">
+                    <h2 class="category-title">Other Items</h2>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/NAZ3Q8Z3CT0CC_120x120.jpeg" alt="Iced Chai Tea Latte" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Iced Chai Tea Latte</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/QP3FQ5N9AVQ1Y_120x120.jpeg" alt="Egg" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Egg</div>
+
+                        </div>
+                        <div class="item-price">$5.99</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/13485EMHVJN7W_120x120.jpeg" alt="Face Masks" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">Face Masks</div>
+
+                        </div>
+                        <div class="item-price">$16.00</div>
+                    </div>
+
+                    <div class="menu-item">
+
+                        <img src="https://cloverstatic.com/menu-assets/items/M583CFRBQZPBG_120x120.jpeg" alt="White Chocolate Mocha" class="item-image" loading="lazy">
+
+                        <div class="item-info">
+                            <div class="item-name">White Chocolate Mocha</div>
+
+                        </div>
+                        <div class="item-price">$0.00</div>
+                    </div>
+
+                </div>
+
+                <div class="page-number page-number-right">26</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Add print button functionality
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
